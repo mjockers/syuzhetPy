@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "syuzhet"
+version = "1.0.7"
+description = "Extract sentiment and sentiment-derived plot arcs from text"
+readme = "README.md"
+license = { text = "GPL-3.0-only" }
+authors = [{ name = "Matthew Jockers" }]
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.21",
+    "pandas>=1.3",
+    "scipy>=1.7",
+    "regex>=2022.1.18",
+]
+classifiers = [
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing :: Linguistic",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.5"]
+dev = ["pytest>=7", "matplotlib>=3.5", "rdata>=0.11"]
+
+[project.urls]
+Homepage = "https://github.com/mjockers/syuzhet"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+syuzhet = ["data/*.csv.gz", "data/extdata/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src/syuzhet", "docs"]
+addopts = "--doctest-modules --doctest-glob=*.md"
+doctest_optionflags = ["NORMALIZE_WHITESPACE"]
