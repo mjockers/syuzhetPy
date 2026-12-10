@@ -1,5 +1,7 @@
 # syuzhet (Python)
 
+[![tests](https://github.com/mjockers/syuzhetPy/actions/workflows/tests.yml/badge.svg)](https://github.com/mjockers/syuzhetPy/actions/workflows/tests.yml)
+
 A Python port of the R package [syuzhet](https://github.com/mjockers/syuzhet):
 extract sentiment and sentiment-derived plot arcs from text.
 
